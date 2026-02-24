@@ -1,37 +1,62 @@
-function App() {
-  return (
-    <div style={styles.container}>
-      <h1>Welcome to My Portfolio</h1>
-      <p>
-        Thank you for visiting. My complete portfolio is currently under
-        development.
-      </p>
+import { useState } from "react";
+import { GoRocket } from "react-icons/go";
+import { FaUserTie } from "react-icons/fa";
 
-      <a href="#" style={styles.button}>
-        View Full Portfolio
-      </a>
+import "./index.css";
+
+function App() {
+  const [showStatus, setShowStatus] = useState(false);
+
+  return (
+    <div className="container">
+      {/* LEFT SIDE */}
+      <div className="left">
+        <p className="small-title">PORTFOLIO</p>
+
+        <h1>
+          Welcome to <br /> My Portfolio
+        </h1>
+
+        <p className="description">
+          Thank you for visiting. Explore my journey,
+          skills, and the projects that define my path
+          in Information Technology.
+        </p>
+
+        <button onClick={() => setShowStatus(true)}>
+          View the Entire Portfolio →
+        </button>
+      </div>
+
+      {/* RIGHT SIDE */}
+      <div className="right">
+        <div className="profile-circle">
+          <FaUserTie />
+        </div>
+
+        <h2>Dinesh Kumar A</h2>
+
+        <p className="degree">🎓 B.Tech Information Technology</p>
+
+        <div className="divider"></div>
+
+        {showStatus && (
+          <div className="status">
+            <GoRocket className="rocket-icon" />
+            <span>
+              Portfolio in progress — launching soon
+              <span className="dots">
+                <span>.</span>
+                <span>.</span>
+                <span>.</span>
+              </span>
+            </span>
+          </div>
+
+        )}
+      </div>
     </div>
   );
 }
-
-const styles = {
-  container: {
-    height: "100vh",
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "center",
-    alignItems: "center",
-    fontFamily: "Arial",
-    textAlign: "center",
-  },
-  button: {
-    marginTop: "20px",
-    padding: "12px 24px",
-    backgroundColor: "#111",
-    color: "white",
-    textDecoration: "none",
-    borderRadius: "6px",
-  },
-};
 
 export default App;
